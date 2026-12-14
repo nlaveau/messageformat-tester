@@ -17,7 +17,9 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "allowedCommonJsDependencies": ["xlsx"],
+            "allowedCommonJsDependencies": [
+              "xlsx"
+            ],
             "outputPath": "dist/messageformat-tester",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -97,31 +99,6 @@
               "src/styles.scss"
             ],
             "scripts": []
-          }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "tsconfig.app.json",
-              "tsconfig.spec.json",
-              "e2e/tsconfig.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        },
-        "e2e": {
-          "builder": "@angular-devkit/build-angular:protractor",
-          "options": {
-            "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "messageformat-tester:serve"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "messageformat-tester:serve:production"
-            }
           }
         },
         "deploy": {
