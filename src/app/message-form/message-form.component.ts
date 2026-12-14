@@ -1,4 +1,9 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { LanguageService } from '../services/language.service';
 
@@ -8,6 +13,7 @@ import { MessageInfo } from '../models/message-info';
   selector: 'app-message-form',
   templateUrl: './message-form.component.html',
   styleUrls: ['./message-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MessageFormComponent {

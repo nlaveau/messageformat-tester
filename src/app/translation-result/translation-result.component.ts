@@ -3,7 +3,8 @@ import {
   OnInit,
   Input,
   OnChanges,
-  SimpleChanges
+  SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   TranslationService,
@@ -16,6 +17,7 @@ import { MessageInfo } from '../models/message-info';
   selector: 'app-translation-result',
   templateUrl: './translation-result.component.html',
   styleUrls: ['./translation-result.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TranslationResultComponent implements OnInit, OnChanges {

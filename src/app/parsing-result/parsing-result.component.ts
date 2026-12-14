@@ -1,4 +1,10 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  OnChanges,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import {
   ParsingService,
   MFTokenizationResult
@@ -8,6 +14,7 @@ import {
   selector: 'app-parsing-result',
   templateUrl: './parsing-result.component.html',
   styleUrls: ['./parsing-result.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ParsingResultComponent implements OnInit, OnChanges {

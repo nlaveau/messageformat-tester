@@ -4,7 +4,8 @@ import {
   Input,
   Output,
   EventEmitter,
-  OnChanges
+  OnChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   UntypedFormBuilder,
@@ -23,6 +24,7 @@ import { MessageInfo } from '../models/message-info';
   selector: 'app-variables-form',
   templateUrl: './variables-form.component.html',
   styleUrls: ['./variables-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class VariablesFormComponent implements OnInit, OnChanges {

@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MessageInfo } from '../models/message-info';
 
 @Component({
   selector: 'app-check-message',
   templateUrl: './check-message.component.html',
   styleUrls: ['./check-message.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class CheckMessageComponent implements OnInit {
