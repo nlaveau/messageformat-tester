@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { parse } from 'messageformat-parser';
+import { parse } from '@messageformat/parser';
 import { uniq, groupBy } from 'lodash-es';
 
 import { Token } from '../models/messageformat-tokens';
@@ -32,10 +32,9 @@ export class VariablesService {
     if (Array.isArray(token)) {
       return token.flatMap(t => this.extractVariableFromToken(t));
     }
-    if (typeof token === 'string') {
-      return [];
-    }
     switch (token.type) {
+      case 'content':
+        return [];
       case 'argument':
         return [{ type: 'string', name: token.arg }];
       case 'plural':
@@ -83,10 +82,9 @@ export class VariablesService {
     if (Array.isArray(token)) {
       return token.some(t => this.findVariableUse(t, name, sameCase));
     }
-    if (typeof token === 'string') {
-      return false;
-    }
     switch (token.type) {
+      case 'content':
+        return false;
       case 'octothorpe':
         return sameCase;
       case 'argument':
@@ -122,7 +120,7 @@ export class VariablesService {
 
   public extractVariables(message: string): MFVar[] {
     try {
-      const parsedArray: Token | Token[] = parse(message);
+      const parsedArray: Token[] = parse(message);
       const allVariables = this.extractVariableFromToken(parsedArray);
       return this.simplifyVariables(allVariables);
     } catch (e) {
