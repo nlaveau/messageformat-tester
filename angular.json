@@ -18,6 +18,8 @@
           "builder": "@angular/build:application",
           "options": {
             "allowedCommonJsDependencies": [
+              "@messageformat/core",
+              "moo",
               "xlsx"
             ],
             "outputPath": {
