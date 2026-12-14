@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FileParseError } from '../models/file-parse-error';
 import { By } from '@angular/platform-browser';
 
@@ -9,11 +9,11 @@ describe('CheckFileResultComponent', () => {
   let component: CheckFileResultComponent;
   let fixture: ComponentFixture<CheckFileResultComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [MatCardModule, CheckFileResultComponent]
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileResultComponent);

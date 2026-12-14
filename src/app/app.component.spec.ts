@@ -1,4 +1,4 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -23,8 +23,8 @@ import { CheckFileComponent } from './check-file/check-file.component';
 import { CheckMessageComponent } from './check-message/check-message.component';
 
 describe('AppComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         BrowserModule,
         FormsModule,
@@ -51,7 +51,7 @@ describe('AppComponent', () => {
         AppComponent
       ]
     }).compileComponents();
-  }));
+  });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
@@ -69,7 +69,6 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement;
-    console.log(compiled.innerHTML);
     expect(compiled.querySelector('*').textContent).toContain('Check Message');
     expect(compiled.querySelector('*').textContent).toContain('Check File');
   });

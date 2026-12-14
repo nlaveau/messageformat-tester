@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ParsingResultComponent } from './parsing-result.component';
 
@@ -6,11 +6,11 @@ describe('ParsingResultComponent', () => {
   let component: ParsingResultComponent;
   let fixture: ComponentFixture<ParsingResultComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [ParsingResultComponent]
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ParsingResultComponent);

@@ -1,5 +1,5 @@
 import { ChangeDetectorRef } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -24,8 +24,8 @@ describe('CheckFileComponent', () => {
   let component: CheckFileComponent;
   let fixture: ComponentFixture<CheckFileComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         BrowserModule,
         FormsModule,
@@ -46,7 +46,7 @@ describe('CheckFileComponent', () => {
         CheckMessageComponent
       ]
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileComponent);
@@ -101,7 +101,7 @@ describe('CheckFileComponent', () => {
     const form: FileUploadFormComponent = fixture.debugElement.query(
       By.css(`[data-test=app-check-file--form]`)
     )?.componentInstance;
-    const spy = spyOn(component, 'onSubmitFile');
+    const spy = vi.spyOn(component, 'onSubmitFile').mockReturnValue(undefined);
     form.submitFile.emit({
       language: 'es',
       fileContent: {},

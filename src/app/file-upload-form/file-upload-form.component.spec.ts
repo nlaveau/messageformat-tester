@@ -1,5 +1,5 @@
 import { ChangeDetectorRef } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UntypedFormBuilder } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
@@ -9,12 +9,12 @@ describe('FileUploadFormComponent', () => {
   let component: FileUploadFormComponent;
   let fixture: ComponentFixture<FileUploadFormComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [FileUploadFormComponent],
       providers: [UntypedFormBuilder]
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(FileUploadFormComponent);
