@@ -1,5 +1,5 @@
 import { Component, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { LanguageService } from '../services/language.service';
 
 import { MessageInfo } from '../models/message-info';
@@ -25,7 +25,7 @@ export class MessageFormComponent {
   public messageChange = new EventEmitter<MessageInfo>();
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private languageService: LanguageService
   ) {
     this.messageForm.valueChanges.subscribe(v => {

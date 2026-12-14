@@ -6,7 +6,11 @@ import {
   EventEmitter,
   OnChanges
 } from '@angular/core';
-import { FormBuilder, Validators, FormControl } from '@angular/forms';
+import {
+  UntypedFormBuilder,
+  Validators,
+  UntypedFormControl
+} from '@angular/forms';
 import {
   VariablesService,
   MFVar,
@@ -33,7 +37,7 @@ export class VariablesFormComponent implements OnInit, OnChanges {
   public comparison: VariablesComparisonResult;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private variablesService: VariablesService
   ) {}
 
@@ -62,7 +66,7 @@ export class VariablesFormComponent implements OnInit, OnChanges {
     }
     newVars.forEach(aVar => {
       if (!this.variableForm.controls[aVar.name]) {
-        this.variableForm.addControl(aVar.name, new FormControl());
+        this.variableForm.addControl(aVar.name, new UntypedFormControl());
       }
     });
     this.mfVars = newVars;

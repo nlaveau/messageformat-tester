@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, FormControl } from '@angular/forms';
 
 import { MFVar } from '../services/variables.service';
 
@@ -12,7 +12,7 @@ export class VariableFormComponent implements OnInit {
   variable: MFVar;
 
   @Input()
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   constructor() {}
 

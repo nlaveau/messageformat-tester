@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { LanguageService } from '../services/language.service';
 import { FileInfo } from '../models/file-info';
@@ -30,7 +30,7 @@ export class FileUploadFormComponent {
   public fileChange = new EventEmitter<FileInfo>();
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private languageService: LanguageService
   ) {}
 
