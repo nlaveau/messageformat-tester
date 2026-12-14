@@ -1,25 +1,56 @@
-import {
-  Component,
-  ElementRef,
-  Input,
-  ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, ElementRef, Input, inject } from '@angular/core';
 import { FileParseError } from '../models/file-parse-error';
 import * as XLSX from 'xlsx';
 import { FileInfo } from '../models/file-info';
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardTitle,
+  MatCardContent
+} from '@angular/material/card';
+import {
+  MatTable,
+  MatColumnDef,
+  MatHeaderCellDef,
+  MatHeaderCell,
+  MatCellDef,
+  MatCell,
+  MatHeaderRowDef,
+  MatHeaderRow,
+  MatRowDef,
+  MatRow
+} from '@angular/material/table';
+import { MatButton } from '@angular/material/button';
 
 @Component({
   selector: 'app-check-file-result',
   templateUrl: './check-file-result.component.html',
   styleUrls: ['./check-file-result.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    MatTable,
+    MatColumnDef,
+    MatHeaderCellDef,
+    MatHeaderCell,
+    MatCellDef,
+    MatCell,
+    MatHeaderRowDef,
+    MatHeaderRow,
+    MatRowDef,
+    MatRow,
+    MatButton
+  ]
 })
 export class CheckFileResultComponent {
   displayedColumns: string[] = ['key', 'message', 'error'];
   ['data-test']: string;
 
-  constructor(element: ElementRef) {
+  constructor() {
+    const element = inject(ElementRef);
+
     this['data-test'] = element.nativeElement.getAttribute('data-test');
   }
 

@@ -7,7 +7,6 @@ import { TranslationResultComponent } from './translation-result/translation-res
 import { ParsingResultComponent } from './parsing-result/parsing-result.component';
 import { VariablesFormComponent } from './variables-form/variables-form.component';
 import { VariableFormComponent } from './variables-form/variable-form.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageFormComponent } from './message-form/message-form.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -26,22 +25,9 @@ import { CheckMessageComponent } from './check-message/check-message.component';
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [
-        AppComponent,
-        TranslationResultComponent,
-        ParsingResultComponent,
-        VariableFormComponent,
-        VariablesFormComponent,
-        MessageFormComponent,
-        FileUploadFormComponent,
-        CheckFileResultComponent,
-        CheckFileComponent,
-        CheckMessageComponent
-      ],
       imports: [
         BrowserModule,
         FormsModule,
-        BrowserAnimationsModule,
         MatCardModule,
         MatInputModule,
         MatButtonModule,
@@ -52,7 +38,17 @@ describe('AppComponent', () => {
         MatIconModule,
         MatTabsModule,
         MatTableModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        TranslationResultComponent,
+        ParsingResultComponent,
+        VariableFormComponent,
+        VariablesFormComponent,
+        MessageFormComponent,
+        FileUploadFormComponent,
+        CheckFileResultComponent,
+        CheckFileComponent,
+        CheckMessageComponent,
+        AppComponent
       ]
     }).compileComponents();
   }));

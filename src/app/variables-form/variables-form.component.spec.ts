@@ -9,7 +9,7 @@ describe('VariablesFormComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [VariablesFormComponent],
+      imports: [VariablesFormComponent],
       providers: [UntypedFormBuilder]
     }).compileComponents();
   }));

@@ -1,22 +1,46 @@
+import { Component, Output, EventEmitter, inject } from '@angular/core';
 import {
-  Component,
-  Output,
-  EventEmitter,
-  ChangeDetectionStrategy
-} from '@angular/core';
-import { UntypedFormBuilder, Validators } from '@angular/forms';
+  UntypedFormBuilder,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule
+} from '@angular/forms';
 import { LanguageService } from '../services/language.service';
 
 import { MessageInfo } from '../models/message-info';
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardTitle,
+  MatCardContent
+} from '@angular/material/card';
+import { MatFormField, MatInput, MatError } from '@angular/material/input';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatCheckbox } from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-message-form',
   templateUrl: './message-form.component.html',
   styleUrls: ['./message-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    MatFormField,
+    MatSelect,
+    MatOption,
+    MatCheckbox,
+    MatInput,
+    MatError
+  ]
 })
 export class MessageFormComponent {
+  private fb = inject(UntypedFormBuilder);
+  private languageService = inject(LanguageService);
+
   public languages = this.languageService.getLang();
   public useSourceMessage = false;
 
@@ -31,10 +55,7 @@ export class MessageFormComponent {
   @Output()
   public messageChange = new EventEmitter<MessageInfo>();
 
-  constructor(
-    private fb: UntypedFormBuilder,
-    private languageService: LanguageService
-  ) {
+  constructor() {
     this.messageForm.valueChanges.subscribe(v => {
       this.useSourceMessage = v.useSourceMessage;
       if (this.messageForm.valid) {

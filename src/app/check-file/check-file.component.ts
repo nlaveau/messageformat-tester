@@ -1,29 +1,26 @@
-import {
-  Component,
-  ElementRef,
-  OnInit,
-  ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { FileInfo } from '../models/file-info';
 import { FileParseError } from '../models/file-parse-error';
 import { FileParsingService } from '../services/file-parsing.service';
+import { FileUploadFormComponent } from '../file-upload-form/file-upload-form.component';
+import { CheckFileResultComponent } from '../check-file-result/check-file-result.component';
 
 @Component({
   selector: 'app-check-file',
   templateUrl: './check-file.component.html',
   styleUrls: ['./check-file.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [FileUploadFormComponent, CheckFileResultComponent]
 })
 export class CheckFileComponent {
+  private fileParsingService = inject(FileParsingService);
+
   public fileParseErrors: FileParseError[];
   public fileInfo: FileInfo = null;
   public ['data-test']: string;
 
-  constructor(
-    private fileParsingService: FileParsingService,
-    element: ElementRef
-  ) {
+  constructor() {
+    const element = inject(ElementRef);
+
     this['data-test'] = element.nativeElement.getAttribute('data-test');
   }
 

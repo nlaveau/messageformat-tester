@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
-import { FileInfo } from '../models/file-info';
-import { parse } from '@messageformat/parser';
+import { FileInfo, JsonObject, JsonValue } from '../models/file-info';
+import { parse, ParseOptions } from '@messageformat/parser';
 import * as PluralCategories from 'make-plural/pluralCategories';
 import { FileParseError } from '../models/file-parse-error';
 import { getParseErrorLocation } from '../models/parse-error-location';
+
+type PluralLocale = Required<Pick<ParseOptions, 'cardinal' | 'ordinal'>>;
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +26,7 @@ export class FileParsingService {
   private parseMessage(
     key: string,
     message: string,
-    locale: any,
+    locale: PluralLocale,
     errors: FileParseError[]
   ) {
     try {
@@ -41,7 +43,7 @@ export class FileParsingService {
     }
   }
 
-  private getLocale(lang: string) {
+  private getLocale(lang: string): PluralLocale {
     return {
       cardinal: PluralCategories[lang].cardinal,
       ordinal: PluralCategories[lang].ordinal
@@ -60,7 +62,7 @@ export class FileParsingService {
   }
 
   private getKeyValueMapFromObject(
-    obj: any,
+    obj: JsonObject | JsonValue[],
     prefix: string,
     map: Map<string, string>,
     allowList: string[]
@@ -69,10 +71,15 @@ export class FileParsingService {
       if (Array.isArray(obj[key]) || typeof obj[key] === 'object') {
         const tmpKey = `${prefix}${key}.`;
         if (this.isAllowedKey(tmpKey, allowList)) {
-          this.getKeyValueMapFromObject(obj[key], tmpKey, map, allowList);
+          this.getKeyValueMapFromObject(
+            obj[key] as JsonObject | JsonValue[],
+            tmpKey,
+            map,
+            allowList
+          );
         }
       } else {
-        map.set(prefix + key, obj[key]);
+        map.set(prefix + key, obj[key] as string);
       }
     }
   }

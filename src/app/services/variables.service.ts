@@ -26,8 +26,6 @@ export interface VariableComparisonResult {
   providedIn: 'root'
 })
 export class VariablesService {
-  constructor() {}
-
   private extractVariableFromToken(token: Token | Token[]): MFVar[] {
     if (Array.isArray(token)) {
       return token.flatMap(t => this.extractVariableFromToken(t));
@@ -38,7 +36,7 @@ export class VariablesService {
       case 'argument':
         return [{ type: 'string', name: token.arg }];
       case 'plural':
-      case 'selectordinal':
+      case 'selectordinal': {
         const isUsed: boolean = token.cases.some(aCase =>
           this.findVariableUse(aCase.tokens, token.arg, true)
         );
@@ -47,7 +45,8 @@ export class VariablesService {
           this.extractVariableFromToken(aCase.tokens)
         );
         return a.concat(b);
-      case 'select':
+      }
+      case 'select': {
         const c: MFVar[] = [
           {
             type: 'select',
@@ -59,6 +58,7 @@ export class VariablesService {
           this.extractVariableFromToken(aCase.tokens)
         );
         return c.concat(d);
+      }
       case 'octothorpe':
         return [];
       case 'function':
@@ -123,7 +123,7 @@ export class VariablesService {
       const parsedArray: Token[] = parse(message);
       const allVariables = this.extractVariableFromToken(parsedArray);
       return this.simplifyVariables(allVariables);
-    } catch (e) {
+    } catch {
       return [];
     }
   }
@@ -195,7 +195,7 @@ export class VariablesService {
             name: aVar.name
           });
           break;
-        case 'selectselect':
+        case 'selectselect': {
           const notInDstValues = aVar.values.filter(
             aValue => !bVar.values.some(bValue => aValue === bValue)
           );
@@ -219,6 +219,7 @@ export class VariablesService {
             });
           }
           break;
+        }
         case 'datetimenumber':
         case 'datetimeduration':
         case 'datetimestring':

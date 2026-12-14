@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatInputModule } from '@angular/material/input';
@@ -16,16 +15,15 @@ describe('MessageFormComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [MessageFormComponent],
       imports: [
-        NoopAnimationsModule,
         ReactiveFormsModule,
         MatButtonModule,
         MatCardModule,
         MatInputModule,
         MatRadioModule,
         MatSelectModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        MessageFormComponent
       ]
     }).compileComponents();
   }));

@@ -9,7 +9,6 @@ import {
   Plural,
   PluralCase,
   Argument,
-  Octothorpe,
   MFFunction
 } from '../models/messageformat-tokens';
 import { getParseErrorLocation } from '../models/parse-error-location';
@@ -44,8 +43,6 @@ export interface MFTokenizationResult {
   providedIn: 'root'
 })
 export class ParsingService {
-  constructor() {}
-
   private getLocale(lang: string) {
     return {
       cardinal: PluralCategories[lang].cardinal,
@@ -69,7 +66,7 @@ export class ParsingService {
       case 'select':
         return this.unparseSelect(token);
       case 'octothorpe':
-        return this.unparseOctothorpe(token);
+        return this.unparseOctothorpe();
       case 'function':
         return this.unparseFunction(token);
     }
@@ -135,7 +132,7 @@ export class ParsingService {
     return a.concat(b).concat(c);
   }
 
-  private unparseOctothorpe(token: Octothorpe): MFToken[] {
+  private unparseOctothorpe(): MFToken[] {
     return [{ type: 'octothorpe', value: '#' }];
   }
 
