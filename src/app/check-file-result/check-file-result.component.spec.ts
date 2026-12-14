@@ -3,7 +3,7 @@ import { FileParseError } from '../models/file-parse-error';
 import { By } from '@angular/platform-browser';
 
 import { CheckFileResultComponent } from './check-file-result.component';
-import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
+import { MatCardModule } from '@angular/material/card';
 
 describe('CheckFileResultComponent', () => {
   let component: CheckFileResultComponent;
