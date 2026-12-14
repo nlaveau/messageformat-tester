@@ -3,20 +3,18 @@ import { FileParseError } from '../models/file-parse-error';
 import { By } from '@angular/platform-browser';
 
 import { CheckFileResultComponent } from './check-file-result.component';
-import { MatCardModule } from '@angular/material/card';
+import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
 
 describe('CheckFileResultComponent', () => {
   let component: CheckFileResultComponent;
   let fixture: ComponentFixture<CheckFileResultComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [CheckFileResultComponent],
-        imports: [MatCardModule]
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [CheckFileResultComponent],
+      imports: [MatCardModule]
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileResultComponent);

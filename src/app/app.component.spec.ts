@@ -1,7 +1,7 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatCardModule } from '@angular/material/card';
+import { MatLegacyCardModule as MatCardModule } from '@angular/material/legacy-card';
 import { AppComponent } from './app.component';
 import { TranslationResultComponent } from './translation-result/translation-result.component';
 import { ParsingResultComponent } from './parsing-result/parsing-result.component';
@@ -9,55 +9,53 @@ import { VariablesFormComponent } from './variables-form/variables-form.componen
 import { VariableFormComponent } from './variables-form/variable-form.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageFormComponent } from './message-form/message-form.component';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSelectModule } from '@angular/material/select';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatTabsModule } from '@angular/material/tabs';
-import { MatChipsModule } from '@angular/material/chips';
+import { MatLegacyInputModule as MatInputModule } from '@angular/material/legacy-input';
+import { MatLegacyButtonModule as MatButtonModule } from '@angular/material/legacy-button';
+import { MatLegacySelectModule as MatSelectModule } from '@angular/material/legacy-select';
+import { MatLegacyRadioModule as MatRadioModule } from '@angular/material/legacy-radio';
+import { MatLegacyCheckboxModule as MatCheckboxModule } from '@angular/material/legacy-checkbox';
+import { MatLegacyTabsModule as MatTabsModule } from '@angular/material/legacy-tabs';
+import { MatLegacyChipsModule as MatChipsModule } from '@angular/material/legacy-chips';
 import { MatIconModule } from '@angular/material/icon';
-import { MatTableModule } from '@angular/material/table';
+import { MatLegacyTableModule as MatTableModule } from '@angular/material/legacy-table';
 import { FileUploadFormComponent } from './file-upload-form/file-upload-form.component';
 import { CheckFileResultComponent } from './check-file-result/check-file-result.component';
 import { CheckFileComponent } from './check-file/check-file.component';
 import { CheckMessageComponent } from './check-message/check-message.component';
 
 describe('AppComponent', () => {
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [
-          AppComponent,
-          TranslationResultComponent,
-          ParsingResultComponent,
-          VariableFormComponent,
-          VariablesFormComponent,
-          MessageFormComponent,
-          FileUploadFormComponent,
-          CheckFileResultComponent,
-          CheckFileComponent,
-          CheckMessageComponent
-        ],
-        imports: [
-          BrowserModule,
-          FormsModule,
-          BrowserAnimationsModule,
-          MatCardModule,
-          MatInputModule,
-          MatButtonModule,
-          MatSelectModule,
-          MatRadioModule,
-          MatCheckboxModule,
-          MatChipsModule,
-          MatIconModule,
-          MatTabsModule,
-          MatTableModule,
-          ReactiveFormsModule
-        ]
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [
+        AppComponent,
+        TranslationResultComponent,
+        ParsingResultComponent,
+        VariableFormComponent,
+        VariablesFormComponent,
+        MessageFormComponent,
+        FileUploadFormComponent,
+        CheckFileResultComponent,
+        CheckFileComponent,
+        CheckMessageComponent
+      ],
+      imports: [
+        BrowserModule,
+        FormsModule,
+        BrowserAnimationsModule,
+        MatCardModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatRadioModule,
+        MatCheckboxModule,
+        MatChipsModule,
+        MatIconModule,
+        MatTabsModule,
+        MatTableModule,
+        ReactiveFormsModule
+      ]
+    }).compileComponents();
+  }));
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);

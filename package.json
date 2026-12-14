@@ -12,16 +12,16 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^14.3.0",
-    "@angular/cdk": "^14.2.7",
-    "@angular/common": "^14.3.0",
-    "@angular/compiler": "^14.3.0",
-    "@angular/core": "^14.3.0",
-    "@angular/forms": "^14.3.0",
-    "@angular/material": "^14.2.7",
-    "@angular/platform-browser": "^14.3.0",
-    "@angular/platform-browser-dynamic": "^14.3.0",
-    "@angular/router": "^14.3.0",
+    "@angular/animations": "~15.2.10",
+    "@angular/cdk": "^15.2.9",
+    "@angular/common": "~15.2.10",
+    "@angular/compiler": "~15.2.10",
+    "@angular/core": "~15.2.10",
+    "@angular/forms": "~15.2.10",
+    "@angular/material": "^15.2.9",
+    "@angular/platform-browser": "~15.2.10",
+    "@angular/platform-browser-dynamic": "~15.2.10",
+    "@angular/router": "~15.2.10",
     "@messageformat/core": "3.4.0",
     "@messageformat/parser": "5.1.1",
     "@types/lodash-es": "4.17.6",
@@ -33,9 +33,9 @@
     "zone.js": "~0.11.4"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^14.2.13",
-    "@angular/cli": "^14.2.13",
-    "@angular/compiler-cli": "^14.3.0",
+    "@angular-devkit/build-angular": "~15.2.11",
+    "@angular/cli": "~15.2.11",
+    "@angular/compiler-cli": "~15.2.10",
     "@types/jasmine": "4.3.0",
     "@types/node": "18.11.9",
     "angular-cli-ghpages": "^1.0.7",
@@ -48,7 +48,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "^2.3.0",
     "prettier": "^3.10.3",
-    "typescript": "~4.8.4"
+    "typescript": "~4.9.5"
   },
   "overrides": {
     "gh-pages": "^6.3.0"
