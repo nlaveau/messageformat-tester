@@ -5,11 +5,13 @@
   <mat-card-content>
     <div class="board">
       <div>
-        <span [class]="token.type" *ngFor="let token of analysis?.tokens">{{
-          token.value
-        }}</span>
+        @for (token of analysis?.tokens; track token) {
+          <span [class]="token.type">{{ token.value }}</span>
+        }
       </div>
-      <div *ngIf="analysis?.error" class="error">{{ analysis?.error }}</div>
+      @if (analysis?.error) {
+        <div class="error">{{ analysis?.error }}</div>
+      }
     </div>
   </mat-card-content>
 </mat-card>
