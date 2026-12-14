@@ -1,4 +1,9 @@
-import { Component, ElementRef, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { FileInfo } from '../models/file-info';
 import { FileParseError } from '../models/file-parse-error';
 import { FileParsingService } from '../services/file-parsing.service';
@@ -6,7 +11,9 @@ import { FileParsingService } from '../services/file-parsing.service';
 @Component({
   selector: 'app-check-file',
   templateUrl: './check-file.component.html',
-  styleUrls: ['./check-file.component.scss']
+  styleUrls: ['./check-file.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class CheckFileComponent {
   public fileParseErrors: FileParseError[];

@@ -9,14 +9,12 @@ describe('CheckFileResultComponent', () => {
   let component: CheckFileResultComponent;
   let fixture: ComponentFixture<CheckFileResultComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [CheckFileResultComponent],
-        imports: [MatCardModule]
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [CheckFileResultComponent],
+      imports: [MatCardModule]
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileResultComponent);

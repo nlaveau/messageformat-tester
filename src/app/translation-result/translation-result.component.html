@@ -1,4 +1,4 @@
-<mat-card class="shipping-card">
+<mat-card appearance="outlined" class="shipping-card">
   <mat-card-header>
     <mat-card-title>Final translation</mat-card-title>
   </mat-card-header>
@@ -8,10 +8,12 @@
       <span>{{ result?.translation }}</span>
       <span class="error">{{ result?.error }}</span>
     </p>
-    <p *ngIf="!!message?.useSourceMessage">
-      <strong>Source</strong>:
-      <span>{{ sourceResult?.translation }}</span>
-      <span class="error">{{ sourceResult?.error }}</span>
-    </p>
+    @if (!!message?.useSourceMessage) {
+      <p>
+        <strong>Source</strong>:
+        <span>{{ sourceResult?.translation }}</span>
+        <span class="error">{{ sourceResult?.error }}</span>
+      </p>
+    }
   </mat-card-content>
 </mat-card>

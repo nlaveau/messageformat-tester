@@ -24,40 +24,38 @@ import { CheckFileComponent } from './check-file/check-file.component';
 import { CheckMessageComponent } from './check-message/check-message.component';
 
 describe('AppComponent', () => {
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [
-          AppComponent,
-          TranslationResultComponent,
-          ParsingResultComponent,
-          VariableFormComponent,
-          VariablesFormComponent,
-          MessageFormComponent,
-          FileUploadFormComponent,
-          CheckFileResultComponent,
-          CheckFileComponent,
-          CheckMessageComponent
-        ],
-        imports: [
-          BrowserModule,
-          FormsModule,
-          BrowserAnimationsModule,
-          MatCardModule,
-          MatInputModule,
-          MatButtonModule,
-          MatSelectModule,
-          MatRadioModule,
-          MatCheckboxModule,
-          MatChipsModule,
-          MatIconModule,
-          MatTabsModule,
-          MatTableModule,
-          ReactiveFormsModule
-        ]
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [
+        AppComponent,
+        TranslationResultComponent,
+        ParsingResultComponent,
+        VariableFormComponent,
+        VariablesFormComponent,
+        MessageFormComponent,
+        FileUploadFormComponent,
+        CheckFileResultComponent,
+        CheckFileComponent,
+        CheckMessageComponent
+      ],
+      imports: [
+        BrowserModule,
+        FormsModule,
+        BrowserAnimationsModule,
+        MatCardModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatRadioModule,
+        MatCheckboxModule,
+        MatChipsModule,
+        MatIconModule,
+        MatTabsModule,
+        MatTableModule,
+        ReactiveFormsModule
+      ]
+    }).compileComponents();
+  }));
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);

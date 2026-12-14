@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { FormBuilder } from '@angular/forms';
+import { UntypedFormBuilder } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
 import { FileUploadFormComponent } from './file-upload-form.component';
@@ -8,14 +8,12 @@ describe('FileUploadFormComponent', () => {
   let component: FileUploadFormComponent;
   let fixture: ComponentFixture<FileUploadFormComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [FileUploadFormComponent],
-        providers: [FormBuilder]
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [FileUploadFormComponent],
+      providers: [UntypedFormBuilder]
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(FileUploadFormComponent);

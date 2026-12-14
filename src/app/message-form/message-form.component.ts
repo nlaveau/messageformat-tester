@@ -1,5 +1,10 @@
-import { Component, Output, EventEmitter } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import {
+  Component,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy
+} from '@angular/core';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { LanguageService } from '../services/language.service';
 
 import { MessageInfo } from '../models/message-info';
@@ -7,7 +12,9 @@ import { MessageInfo } from '../models/message-info';
 @Component({
   selector: 'app-message-form',
   templateUrl: './message-form.component.html',
-  styleUrls: ['./message-form.component.scss']
+  styleUrls: ['./message-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class MessageFormComponent {
   public languages = this.languageService.getLang();
@@ -25,7 +32,7 @@ export class MessageFormComponent {
   public messageChange = new EventEmitter<MessageInfo>();
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private languageService: LanguageService
   ) {
     this.messageForm.valueChanges.subscribe(v => {

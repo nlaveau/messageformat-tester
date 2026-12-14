@@ -1,5 +1,5 @@
 <form [formGroup]="messageForm" novalidate>
-  <mat-card class="shipping-card">
+  <mat-card appearance="outlined" class="shipping-card">
     <mat-card-header>
       <mat-card-title>Your Message</mat-card-title>
     </mat-card-header>
@@ -11,11 +11,9 @@
               placeholder="Destination language"
               formControlName="language"
             >
-              <mat-option
-                *ngFor="let language of languages"
-                [value]="language"
-                >{{ language }}</mat-option
-              >
+              @for (language of languages; track language) {
+                <mat-option [value]="language">{{ language }}</mat-option>
+              }
             </mat-select>
           </mat-form-field>
         </div>
@@ -34,45 +32,47 @@
               placeholder="Translated message"
               formControlName="destinationMessage"
             ></textarea>
-            <mat-error
-              *ngIf="
-                messageForm.controls['destinationMessage'].hasError('required')
-              "
-            >
-              Translated message is <strong>required</strong>
-            </mat-error>
+            @if (
+              messageForm.controls['destinationMessage'].hasError('required')
+            ) {
+              <mat-error>
+                Translated message is <strong>required</strong>
+              </mat-error>
+            }
           </mat-form-field>
         </div>
       </div>
       <div class="row"></div>
-      <div class="row" *ngIf="useSourceMessage">
-        <div class="col">
-          <mat-form-field>
-            <mat-select
-              placeholder="Source language"
-              formControlName="sourceLanguage"
-            >
-              <mat-option
-                *ngFor="let language of languages"
-                [value]="language"
-                >{{ language }}</mat-option
+      @if (useSourceMessage) {
+        <div class="row">
+          <div class="col">
+            <mat-form-field>
+              <mat-select
+                placeholder="Source language"
+                formControlName="sourceLanguage"
               >
-            </mat-select>
-          </mat-form-field>
+                @for (language of languages; track language) {
+                  <mat-option [value]="language">{{ language }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
         </div>
-      </div>
-      <div class="row" *ngIf="useSourceMessage">
-        <div class="col">
-          <mat-form-field class="full-width">
-            <textarea
-              class="mf-message"
-              matInput
-              placeholder="Original message"
-              formControlName="sourceMessage"
-            ></textarea>
-          </mat-form-field>
+      }
+      @if (useSourceMessage) {
+        <div class="row">
+          <div class="col">
+            <mat-form-field class="full-width">
+              <textarea
+                class="mf-message"
+                matInput
+                placeholder="Original message"
+                formControlName="sourceMessage"
+              ></textarea>
+            </mat-form-field>
+          </div>
         </div>
-      </div>
+      }
     </mat-card-content>
   </mat-card>
 </form>

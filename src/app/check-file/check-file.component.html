@@ -6,10 +6,11 @@
   ></app-file-upload-form>
 </div>
 <div>
-  <app-check-file-result
-    [attr.data-test]="'app-check-file--result'"
-    *ngIf="fileParseErrors"
-    [parseErrors]="fileParseErrors"
-    [fileInfo]="fileInfo"
-  ></app-check-file-result>
+  @if (fileParseErrors) {
+    <app-check-file-result
+      [attr.data-test]="'app-check-file--result'"
+      [parseErrors]="fileParseErrors"
+      [fileInfo]="fileInfo"
+    ></app-check-file-result>
+  }
 </div>

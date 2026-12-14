@@ -3,7 +3,7 @@
   novalidate
   [attr.data-test]="this['data-test']"
 >
-  <mat-card>
+  <mat-card appearance="outlined">
     <mat-card-header>
       <mat-card-title>Upload your file</mat-card-title>
     </mat-card-header>
@@ -16,11 +16,9 @@
                 placeholder="Destination language"
                 formControlName="language"
               >
-                <mat-option
-                  *ngFor="let language of languages"
-                  [value]="language"
-                  >{{ language }}</mat-option
-                >
+                @for (language of languages; track language) {
+                  <mat-option [value]="language">{{ language }}</mat-option>
+                }
               </mat-select>
             </mat-form-field>
           </div>
@@ -39,34 +37,35 @@
               (click)="fileInput.click()"
               [title]="file?.name || ''"
             >
-              <div class="fileUploadForm__button-file" *ngIf="!file">
-                <span>Choose Translation File (JSON)</span>
-              </div>
-              <div class="fileUploadForm__button-file--loaded" *ngIf="file">
-                <span data-test="file-upload-form--filename">{{
-                  file?.name
-                }}</span>
-                <span
-                  class="mat-small"
-                  data-test="file-upload-form--upate-file-instruction"
-                  >Click to select a new file</span
-                >
-              </div>
+              @if (!file) {
+                <div class="fileUploadForm__button-file">
+                  <span>Choose Translation File (JSON)</span>
+                </div>
+              }
+              @if (file) {
+                <div class="fileUploadForm__button-file--loaded">
+                  <span data-test="file-upload-form--filename">{{
+                    file?.name
+                  }}</span>
+                  <span
+                    class="mat-small"
+                    data-test="file-upload-form--upate-file-instruction"
+                    >Click to select a new file</span
+                  >
+                </div>
+              }
             </button>
           </div>
           <div class="col">
             <mat-form-field class="prefix-chip-list">
               <mat-label>Allowlist for ICU format</mat-label>
-              <mat-chip-list #chipList aria-label="ICU Format Allowlist">
-                <mat-chip
-                  *ngFor="let allowed of allowList"
-                  [selectable]="true"
-                  [removable]="true"
-                  (removed)="remove(allowed)"
-                >
-                  {{ allowed }}
-                  <mat-icon matChipRemove>cancel</mat-icon>
-                </mat-chip>
+              <mat-chip-grid #chipList aria-label="ICU Format Allowlist">
+                @for (allowed of allowList; track allowed) {
+                  <mat-chip-row [removable]="true" (removed)="remove(allowed)">
+                    {{ allowed }}
+                    <mat-icon matChipRemove>cancel</mat-icon>
+                  </mat-chip-row>
+                }
                 <input
                   placeholder="Add new prefix..."
                   [matChipInputFor]="chipList"
@@ -74,7 +73,7 @@
                   [matChipInputAddOnBlur]="true"
                   (matChipInputTokenEnd)="add($event)"
                 />
-              </mat-chip-list>
+              </mat-chip-grid>
             </mat-form-field>
           </div>
         </div>

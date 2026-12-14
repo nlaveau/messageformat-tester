@@ -1,4 +1,9 @@
-import { Component, ElementRef, Input } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Input,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { FileParseError } from '../models/file-parse-error';
 import * as XLSX from 'xlsx';
 import { FileInfo } from '../models/file-info';
@@ -6,7 +11,9 @@ import { FileInfo } from '../models/file-info';
 @Component({
   selector: 'app-check-file-result',
   templateUrl: './check-file-result.component.html',
-  styleUrls: ['./check-file-result.component.scss']
+  styleUrls: ['./check-file-result.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class CheckFileResultComponent {
   displayedColumns: string[] = ['key', 'message', 'error'];

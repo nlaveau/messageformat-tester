@@ -1,31 +1,41 @@
 <div [formGroup]="form">
-  <mat-form-field *ngIf="variable.type === 'select'">
-    <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
-    <mat-select [formControlName]="variable.name">
-      <mat-option *ngFor="let val of variable.values" [value]="val">{{
-        val
-      }}</mat-option>
-    </mat-select>
-  </mat-form-field>
-  <mat-form-field *ngIf="variable.type === 'number'">
-    <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
-    <input matInput [formControlName]="variable.name" type="number" />
-  </mat-form-field>
-  <mat-form-field *ngIf="variable.type === 'string'">
-    <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
-    <input matInput [formControlName]="variable.name" />
-  </mat-form-field>
-  <div *ngIf="variable.type === 'datetime'">
-    TODO: Should be a datetimepicker
-  </div>
-  <mat-form-field *ngIf="variable.type === 'datetime'">
-    <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
-    <input matInput [formControlName]="variable.name" />
-  </mat-form-field>
-  <mat-form-field *ngIf="variable.type === 'duration'">
-    <mat-label
-      >{{ variable.name }} [ {{ variable.type }} in seconds ]</mat-label
-    >
-    <input matInput [formControlName]="variable.name" type="number" />
-  </mat-form-field>
+  @if (variable.type === 'select') {
+    <mat-form-field>
+      <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
+      <mat-select [formControlName]="variable.name">
+        @for (val of variable.values; track val) {
+          <mat-option [value]="val">{{ val }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+  @if (variable.type === 'number') {
+    <mat-form-field>
+      <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
+      <input matInput [formControlName]="variable.name" type="number" />
+    </mat-form-field>
+  }
+  @if (variable.type === 'string') {
+    <mat-form-field>
+      <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
+      <input matInput [formControlName]="variable.name" />
+    </mat-form-field>
+  }
+  @if (variable.type === 'datetime') {
+    <div>TODO: Should be a datetimepicker</div>
+  }
+  @if (variable.type === 'datetime') {
+    <mat-form-field>
+      <mat-label>{{ variable.name }} [ {{ variable.type }} ]</mat-label>
+      <input matInput [formControlName]="variable.name" />
+    </mat-form-field>
+  }
+  @if (variable.type === 'duration') {
+    <mat-form-field>
+      <mat-label
+        >{{ variable.name }} [ {{ variable.type }} in seconds ]</mat-label
+      >
+      <input matInput [formControlName]="variable.name" type="number" />
+    </mat-form-field>
+  }
 </div>

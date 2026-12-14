@@ -1,18 +1,25 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import {
+  Component,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy
+} from '@angular/core';
+import { UntypedFormGroup, FormControl } from '@angular/forms';
 
 import { MFVar } from '../services/variables.service';
 
 @Component({
   selector: 'app-variable-form',
-  templateUrl: './variable-form.component.html'
+  templateUrl: './variable-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class VariableFormComponent implements OnInit {
   @Input()
   variable: MFVar;
 
   @Input()
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   constructor() {}
 

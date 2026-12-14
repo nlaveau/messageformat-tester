@@ -24,34 +24,32 @@ describe('CheckFileComponent', () => {
   let component: CheckFileComponent;
   let fixture: ComponentFixture<CheckFileComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [
-          CheckFileComponent,
-          FileUploadFormComponent,
-          CheckFileResultComponent,
-          CheckMessageComponent
-        ],
-        imports: [
-          BrowserModule,
-          FormsModule,
-          BrowserAnimationsModule,
-          ReactiveFormsModule,
-          MatCardModule,
-          MatInputModule,
-          MatButtonModule,
-          MatSelectModule,
-          MatRadioModule,
-          MatCheckboxModule,
-          MatChipsModule,
-          MatIconModule,
-          MatTabsModule,
-          MatTableModule
-        ]
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [
+        CheckFileComponent,
+        FileUploadFormComponent,
+        CheckFileResultComponent,
+        CheckMessageComponent
+      ],
+      imports: [
+        BrowserModule,
+        FormsModule,
+        BrowserAnimationsModule,
+        ReactiveFormsModule,
+        MatCardModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatRadioModule,
+        MatCheckboxModule,
+        MatChipsModule,
+        MatIconModule,
+        MatTabsModule,
+        MatTableModule
+      ]
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileComponent);

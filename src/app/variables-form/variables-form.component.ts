@@ -4,9 +4,14 @@ import {
   Input,
   Output,
   EventEmitter,
-  OnChanges
+  OnChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
-import { FormBuilder, Validators, FormControl } from '@angular/forms';
+import {
+  UntypedFormBuilder,
+  Validators,
+  UntypedFormControl
+} from '@angular/forms';
 import {
   VariablesService,
   MFVar,
@@ -18,7 +23,9 @@ import { MessageInfo } from '../models/message-info';
 @Component({
   selector: 'app-variables-form',
   templateUrl: './variables-form.component.html',
-  styleUrls: ['./variables-form.component.scss']
+  styleUrls: ['./variables-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class VariablesFormComponent implements OnInit, OnChanges {
   @Input()
@@ -33,7 +40,7 @@ export class VariablesFormComponent implements OnInit, OnChanges {
   public comparison: VariablesComparisonResult;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private variablesService: VariablesService
   ) {}
 
@@ -62,7 +69,7 @@ export class VariablesFormComponent implements OnInit, OnChanges {
     }
     newVars.forEach(aVar => {
       if (!this.variableForm.controls[aVar.name]) {
-        this.variableForm.addControl(aVar.name, new FormControl());
+        this.variableForm.addControl(aVar.name, new UntypedFormControl());
       }
     });
     this.mfVars = newVars;
