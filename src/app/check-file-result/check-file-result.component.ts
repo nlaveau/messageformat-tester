@@ -6,7 +6,8 @@ import { FileInfo } from '../models/file-info';
 @Component({
   selector: 'app-check-file-result',
   templateUrl: './check-file-result.component.html',
-  styleUrls: ['./check-file-result.component.scss']
+  styleUrls: ['./check-file-result.component.scss'],
+  standalone: false
 })
 export class CheckFileResultComponent {
   displayedColumns: string[] = ['key', 'message', 'error'];

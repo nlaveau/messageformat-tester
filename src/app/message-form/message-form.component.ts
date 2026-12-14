@@ -7,7 +7,8 @@ import { MessageInfo } from '../models/message-info';
 @Component({
   selector: 'app-message-form',
   templateUrl: './message-form.component.html',
-  styleUrls: ['./message-form.component.scss']
+  styleUrls: ['./message-form.component.scss'],
+  standalone: false
 })
 export class MessageFormComponent {
   public languages = this.languageService.getLang();

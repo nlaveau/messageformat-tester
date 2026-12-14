@@ -8,7 +8,8 @@ import { FileInfo } from '../models/file-info';
 @Component({
   selector: 'app-file-upload-form',
   templateUrl: './file-upload-form.component.html',
-  styleUrls: ['./file-upload-form.component.scss']
+  styleUrls: ['./file-upload-form.component.scss'],
+  standalone: false
 })
 export class FileUploadFormComponent {
   public readonly separatorKeysCodes: number[] = [ENTER, COMMA];

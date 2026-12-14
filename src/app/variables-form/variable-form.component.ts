@@ -5,7 +5,8 @@ import { MFVar } from '../services/variables.service';
 
 @Component({
   selector: 'app-variable-form',
-  templateUrl: './variable-form.component.html'
+  templateUrl: './variable-form.component.html',
+  standalone: false
 })
 export class VariableFormComponent implements OnInit {
   @Input()

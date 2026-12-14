@@ -6,7 +6,8 @@ import { FileParsingService } from '../services/file-parsing.service';
 @Component({
   selector: 'app-check-file',
   templateUrl: './check-file.component.html',
-  styleUrls: ['./check-file.component.scss']
+  styleUrls: ['./check-file.component.scss'],
+  standalone: false
 })
 export class CheckFileComponent {
   public fileParseErrors: FileParseError[];

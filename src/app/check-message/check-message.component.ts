@@ -4,7 +4,8 @@ import { MessageInfo } from '../models/message-info';
 @Component({
   selector: 'app-check-message',
   templateUrl: './check-message.component.html',
-  styleUrls: ['./check-message.component.scss']
+  styleUrls: ['./check-message.component.scss'],
+  standalone: false
 })
 export class CheckMessageComponent implements OnInit {
   constructor() {}

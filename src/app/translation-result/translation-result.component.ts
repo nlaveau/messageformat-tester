@@ -15,7 +15,8 @@ import { MessageInfo } from '../models/message-info';
 @Component({
   selector: 'app-translation-result',
   templateUrl: './translation-result.component.html',
-  styleUrls: ['./translation-result.component.scss']
+  styleUrls: ['./translation-result.component.scss'],
+  standalone: false
 })
 export class TranslationResultComponent implements OnInit, OnChanges {
   @Input()
