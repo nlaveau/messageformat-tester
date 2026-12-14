@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { parse } from 'messageformat-parser';
+import { parse } from '@messageformat/parser';
 import * as PluralCategories from 'make-plural/pluralCategories';
 
 import {
@@ -12,6 +12,7 @@ import {
   Octothorpe,
   MFFunction
 } from '../models/messageformat-tokens';
+import { getParseErrorLocation } from '../models/parse-error-location';
 
 type MFTokenType =
   | 'punctuation'
@@ -57,15 +58,14 @@ export class ParsingService {
     if (Array.isArray(token)) {
       return token.flatMap(t => this.unparseToken(t));
     }
-    if (typeof token === 'string') {
-      return [{ type: 'text', value: token }];
-    }
     switch (token.type) {
+      case 'content':
+        return [{ type: 'text', value: token.value }];
       case 'argument':
         return this.unparseArgument(token);
       case 'plural':
       case 'selectordinal':
-        return this.unparsePlural(token);
+        return this.unparsePlural(token as Plural);
       case 'select':
         return this.unparseSelect(token);
       case 'octothorpe':
@@ -84,11 +84,11 @@ export class ParsingService {
   }
 
   private unparsePluralCase(token: PluralCase): MFToken[] {
-    const fixedKey = ['zero', 'one', 'two', 'few', 'many', 'other'].includes(
-      token.key
-    )
-      ? token.key
-      : `=${token.key}`;
+    const fixedKey =
+      ['zero', 'one', 'two', 'few', 'many', 'other'].includes(token.key) ||
+      token.key.startsWith('=')
+        ? token.key
+        : `=${token.key}`;
     const a: MFToken[] = [
       { type: 'pluralcase', value: fixedKey },
       OPEN_BRACKET
@@ -147,9 +147,16 @@ export class ParsingService {
       { type: 'keyword', value: token.key }
     ];
     let b: MFToken[] = [];
-    if (token.param?.tokens && token.param.tokens.length > 0) {
+    const params = (token.param ?? []).filter(
+      (aToken): aToken is Extract<Token, { type: 'content' }> =>
+        aToken.type === 'content'
+    );
+    if (params.length > 0) {
       b = [COMMA].concat(
-        token.param.tokens.map(aToken => ({ type: 'parameter', value: aToken }))
+        params.map(aToken => ({
+          type: 'parameter' as MFTokenType,
+          value: aToken.value.trim()
+        }))
       );
     }
     return a.concat(b).concat([CLOSE_BRACKET]);
@@ -172,22 +179,26 @@ export class ParsingService {
 
   tokenize(message: string, lang: string): MFTokenizationResult {
     try {
-      const parsedArray: Token | Token[] = parse(message, this.getLocale(lang));
+      const parsedArray: Token[] = parse(message, this.getLocale(lang));
       const tokens = this.unparseToken(parsedArray);
       const ftokens = this.rematchTokens(message, tokens);
       return { tokens: ftokens };
     } catch (parsingError) {
       let tokens: MFToken[];
       let error;
-      if (parsingError.location) {
-        const start = parsingError.location.start.offset;
-        const end = parsingError.location.end.offset;
+      const location = getParseErrorLocation(
+        message,
+        parsingError,
+        this.getLocale(lang)
+      );
+      if (location) {
+        const { start, end } = location;
         tokens = [
           { type: 'text', value: message.slice(0, start) },
           { type: 'error', value: message.slice(start, end) },
           { type: 'text', value: message.slice(end) }
         ];
-        error = parsingError.message;
+        error = location.message;
       } else {
         tokens = [{ type: 'text', value: message }];
         error = parsingError.toString();

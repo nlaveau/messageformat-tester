@@ -1,60 +1,22 @@
-export type Token =
-  | string
-  | Argument
-  | MFFunction
-  | Plural
-  | Select
-  | Octothorpe;
+import type {
+  Content,
+  FunctionArg,
+  Octothorpe,
+  PlainArg,
+  Select,
+  SelectCase
+} from '@messageformat/parser';
 
-export type Argument = {
-  type: 'argument';
-  arg: Identifier;
-};
+export type { Content, Octothorpe, Select, SelectCase };
 
-export type MFFunction = {
-  type: 'function';
-  arg: Identifier;
-  key: 'number' | 'date' | 'time' | 'duration';
-  param: {
-    tokens: Array<any>;
-  };
-};
+export type Token = Content | PlainArg | FunctionArg | Select | Octothorpe;
 
-export type Plural = {
-  type: 'plural' | 'selectordinal';
-  arg: Identifier;
-  offset: number;
-  cases: PluralCase[];
-};
+export type Argument = PlainArg;
 
-export type Select = {
-  type: 'select';
-  arg: Identifier;
-  cases: SelectCase[];
-};
+export type MFFunction = FunctionArg;
 
-export type Octothorpe = {
-  type: 'octothorpe';
-};
+export type Plural = Select & { type: 'plural' | 'selectordinal' };
 
-export type PluralCase = {
-  key:
-    | 'zero'
-    | 'one'
-    | 'two'
-    | 'few'
-    | 'many'
-    | 'other'
-    | '=0'
-    | '=1'
-    | '=2'
-    | string;
-  tokens: Token[];
-};
-
-export type SelectCase = {
-  key: Identifier;
-  tokens: Token[];
-};
+export type PluralCase = SelectCase;
 
 export type Identifier = string; // not containing whitespace or control characters

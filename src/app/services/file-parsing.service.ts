@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { FileInfo } from '../models/file-info';
-import { parse } from 'messageformat-parser';
+import { parse } from '@messageformat/parser';
 import * as PluralCategories from 'make-plural/pluralCategories';
 import { FileParseError } from '../models/file-parse-error';
+import { getParseErrorLocation } from '../models/parse-error-location';
 
 @Injectable({
   providedIn: 'root'
@@ -29,7 +30,14 @@ export class FileParsingService {
     try {
       parse(message, locale);
     } catch (parsingError) {
-      errors.push(new FileParseError(key, message, parsingError.message));
+      const location = getParseErrorLocation(message, parsingError, locale);
+      errors.push(
+        new FileParseError(
+          key,
+          message,
+          location ? location.message : parsingError.message
+        )
+      );
     }
   }
 

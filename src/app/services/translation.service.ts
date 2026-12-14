@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import * as MessageFormat from 'messageformat';
+import MessageFormat from '@messageformat/core';
+import * as PluralCategories from 'make-plural/pluralCategories';
 import { MessageVariables } from '../models/message-variables';
+import { getParseErrorMessage } from '../models/parse-error-location';
 
 export interface TranslationResult {
   translation?: string;
@@ -23,7 +25,11 @@ export class TranslationService {
       const translation = messageFun(variables);
       return { translation };
     } catch (e) {
-      const error = e.toString();
+      const name = e instanceof Error ? e.name : 'Error';
+      const error = `${name}: ${getParseErrorMessage(
+        e,
+        PluralCategories[language]
+      )}`;
       return { error };
     }
   }
