@@ -19,8 +19,7 @@
           "options": {
             "allowedCommonJsDependencies": [
               "@messageformat/core",
-              "moo",
-              "xlsx"
+              "moo"
             ],
             "outputPath": {
               "base": "dist/messageformat-tester"
