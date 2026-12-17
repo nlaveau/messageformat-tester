@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TranslationResultComponent } from './translation-result.component';
 
@@ -6,13 +6,11 @@ describe('TranslationResultComponent', () => {
   let component: TranslationResultComponent;
   let fixture: ComponentFixture<TranslationResultComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [TranslationResultComponent]
-      }).compileComponents();
-    })
-  );
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TranslationResultComponent]
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TranslationResultComponent);

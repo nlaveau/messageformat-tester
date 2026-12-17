@@ -5,12 +5,13 @@ import {
   Output,
   EventEmitter,
   OnChanges,
-  ChangeDetectionStrategy
+  inject
 } from '@angular/core';
 import {
   UntypedFormBuilder,
-  Validators,
-  UntypedFormControl
+  UntypedFormControl,
+  FormsModule,
+  ReactiveFormsModule
 } from '@angular/forms';
 import {
   VariablesService,
@@ -19,15 +20,32 @@ import {
 } from '../services/variables.service';
 import { MessageVariables } from '../models/message-variables';
 import { MessageInfo } from '../models/message-info';
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardTitle,
+  MatCardContent
+} from '@angular/material/card';
+import { VariableFormComponent } from './variable-form.component';
 
 @Component({
   selector: 'app-variables-form',
   templateUrl: './variables-form.component.html',
   styleUrls: ['./variables-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    VariableFormComponent
+  ]
 })
 export class VariablesFormComponent implements OnInit, OnChanges {
+  private fb = inject(UntypedFormBuilder);
+  private variablesService = inject(VariablesService);
+
   @Input()
   message: MessageInfo;
 
@@ -39,11 +57,6 @@ export class VariablesFormComponent implements OnInit, OnChanges {
   public mfVars: MFVar[] = [];
   public comparison: VariablesComparisonResult;
 
-  constructor(
-    private fb: UntypedFormBuilder,
-    private variablesService: VariablesService
-  ) {}
-
   ngOnInit(): void {
     this.variableForm = this.fb.group({});
     this.variableForm.valueChanges.subscribe(v => {
@@ -53,7 +66,7 @@ export class VariablesFormComponent implements OnInit, OnChanges {
     });
   }
 
-  trackFn(index, item) {
+  trackFn(index: number, item: MFVar) {
     return item.name;
   }
 

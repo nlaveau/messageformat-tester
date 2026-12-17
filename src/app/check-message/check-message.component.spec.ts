@@ -8,7 +8,7 @@ describe('CheckMessageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CheckMessageComponent]
+      imports: [CheckMessageComponent]
     }).compileComponents();
   });
 

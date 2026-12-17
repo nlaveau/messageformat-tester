@@ -1,4 +1,4 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -7,7 +7,6 @@ import { TranslationResultComponent } from './translation-result/translation-res
 import { ParsingResultComponent } from './parsing-result/parsing-result.component';
 import { VariablesFormComponent } from './variables-form/variables-form.component';
 import { VariableFormComponent } from './variables-form/variable-form.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageFormComponent } from './message-form/message-form.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,24 +23,11 @@ import { CheckFileComponent } from './check-file/check-file.component';
 import { CheckMessageComponent } from './check-message/check-message.component';
 
 describe('AppComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        AppComponent,
-        TranslationResultComponent,
-        ParsingResultComponent,
-        VariableFormComponent,
-        VariablesFormComponent,
-        MessageFormComponent,
-        FileUploadFormComponent,
-        CheckFileResultComponent,
-        CheckFileComponent,
-        CheckMessageComponent
-      ],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         BrowserModule,
         FormsModule,
-        BrowserAnimationsModule,
         MatCardModule,
         MatInputModule,
         MatButtonModule,
@@ -52,10 +38,20 @@ describe('AppComponent', () => {
         MatIconModule,
         MatTabsModule,
         MatTableModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        TranslationResultComponent,
+        ParsingResultComponent,
+        VariableFormComponent,
+        VariablesFormComponent,
+        MessageFormComponent,
+        FileUploadFormComponent,
+        CheckFileResultComponent,
+        CheckFileComponent,
+        CheckMessageComponent,
+        AppComponent
       ]
     }).compileComponents();
-  }));
+  });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
@@ -73,7 +69,6 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement;
-    console.log(compiled.innerHTML);
     expect(compiled.querySelector('*').textContent).toContain('Check Message');
     expect(compiled.querySelector('*').textContent).toContain('Check File');
   });

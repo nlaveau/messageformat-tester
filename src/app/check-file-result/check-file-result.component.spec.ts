@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FileParseError } from '../models/file-parse-error';
 import { By } from '@angular/platform-browser';
 
@@ -9,12 +9,11 @@ describe('CheckFileResultComponent', () => {
   let component: CheckFileResultComponent;
   let fixture: ComponentFixture<CheckFileResultComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [CheckFileResultComponent],
-      imports: [MatCardModule]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [MatCardModule, CheckFileResultComponent]
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileResultComponent);
@@ -27,7 +26,9 @@ describe('CheckFileResultComponent', () => {
   });
 
   it('if there are parse errors then show details', () => {
-    component.parseErrors = [new FileParseError('test', 'test', 'test')];
+    fixture.componentRef.setInput('parseErrors', [
+      new FileParseError('test', 'test', 'test')
+    ]);
     fixture.detectChanges();
     expect(
       fixture.debugElement.query(
@@ -42,7 +43,7 @@ describe('CheckFileResultComponent', () => {
   });
 
   it('if there are not parse errors then show message', () => {
-    component.parseErrors = [];
+    fixture.componentRef.setInput('parseErrors', []);
     fixture.detectChanges();
     expect(
       fixture.debugElement.query(
@@ -57,7 +58,7 @@ describe('CheckFileResultComponent', () => {
   });
 
   it('if there are not parse errors data available then hide content', () => {
-    component.parseErrors = null;
+    fixture.componentRef.setInput('parseErrors', null);
     fixture.detectChanges();
     expect(
       fixture.debugElement.query(

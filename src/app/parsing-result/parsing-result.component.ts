@@ -1,23 +1,24 @@
-import {
-  Component,
-  OnInit,
-  Input,
-  OnChanges,
-  ChangeDetectionStrategy
-} from '@angular/core';
+import { Component, Input, OnChanges, inject } from '@angular/core';
 import {
   ParsingService,
   MFTokenizationResult
 } from '../services/parsing.service';
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardTitle,
+  MatCardContent
+} from '@angular/material/card';
 
 @Component({
   selector: 'app-parsing-result',
   templateUrl: './parsing-result.component.html',
   styleUrls: ['./parsing-result.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent]
 })
-export class ParsingResultComponent implements OnInit, OnChanges {
+export class ParsingResultComponent implements OnChanges {
+  private parsingService = inject(ParsingService);
+
   @Input()
   public message: string;
 
@@ -25,10 +26,6 @@ export class ParsingResultComponent implements OnInit, OnChanges {
   public lang: string;
 
   public analysis: MFTokenizationResult;
-
-  constructor(private parsingService: ParsingService) {}
-
-  ngOnInit(): void {}
 
   ngOnChanges() {
     this.analysis = this.parsingService.tokenize(this.message, this.lang);

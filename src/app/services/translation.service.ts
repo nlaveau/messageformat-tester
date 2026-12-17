@@ -13,8 +13,6 @@ export interface TranslationResult {
   providedIn: 'root'
 })
 export class TranslationService {
-  constructor() {}
-
   public interpolate(
     message: string,
     language: string,

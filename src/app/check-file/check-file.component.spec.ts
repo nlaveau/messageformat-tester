@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ChangeDetectorRef } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,7 +12,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { BrowserModule, By } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CheckFileResultComponent } from '../check-file-result/check-file-result.component';
 import { CheckMessageComponent } from '../check-message/check-message.component';
 import { FileUploadFormComponent } from '../file-upload-form/file-upload-form.component';
@@ -24,18 +24,11 @@ describe('CheckFileComponent', () => {
   let component: CheckFileComponent;
   let fixture: ComponentFixture<CheckFileComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        CheckFileComponent,
-        FileUploadFormComponent,
-        CheckFileResultComponent,
-        CheckMessageComponent
-      ],
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [
         BrowserModule,
         FormsModule,
-        BrowserAnimationsModule,
         ReactiveFormsModule,
         MatCardModule,
         MatInputModule,
@@ -46,10 +39,14 @@ describe('CheckFileComponent', () => {
         MatChipsModule,
         MatIconModule,
         MatTabsModule,
-        MatTableModule
+        MatTableModule,
+        CheckFileComponent,
+        FileUploadFormComponent,
+        CheckFileResultComponent,
+        CheckMessageComponent
       ]
     }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CheckFileComponent);
@@ -75,6 +72,7 @@ describe('CheckFileComponent', () => {
 
   it('should not show results if errors are not defined', () => {
     component.fileParseErrors = null;
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
     expect(
       fixture.debugElement.query(By.css(`[data-test=app-check-file--result]`))
@@ -83,6 +81,7 @@ describe('CheckFileComponent', () => {
 
   it('should show results if errors array is empty', () => {
     component.fileParseErrors = [];
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
     expect(
       fixture.debugElement.query(By.css(`[data-test=app-check-file--result]`))
@@ -91,6 +90,7 @@ describe('CheckFileComponent', () => {
 
   it('should show results if errors array has content', () => {
     component.fileParseErrors = [new FileParseError('test', 'test', 'test')];
+    fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
     fixture.detectChanges();
     expect(
       fixture.debugElement.query(By.css(`[data-test=app-check-file--result]`))
@@ -101,7 +101,7 @@ describe('CheckFileComponent', () => {
     const form: FileUploadFormComponent = fixture.debugElement.query(
       By.css(`[data-test=app-check-file--form]`)
     )?.componentInstance;
-    const spy = spyOn(component, 'onSubmitFile');
+    const spy = vi.spyOn(component, 'onSubmitFile').mockReturnValue(undefined);
     form.submitFile.emit({
       language: 'es',
       fileContent: {},

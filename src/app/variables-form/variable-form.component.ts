@@ -1,29 +1,33 @@
+import { Component, Input } from '@angular/core';
 import {
-  Component,
-  Input,
-  OnInit,
-  ChangeDetectionStrategy
-} from '@angular/core';
-import { UntypedFormGroup, FormControl } from '@angular/forms';
+  UntypedFormGroup,
+  FormsModule,
+  ReactiveFormsModule
+} from '@angular/forms';
 
 import { MFVar } from '../services/variables.service';
+import { MatFormField, MatLabel, MatInput } from '@angular/material/input';
+import { MatSelect, MatOption } from '@angular/material/select';
 
 @Component({
   selector: 'app-variable-form',
   templateUrl: './variable-form.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatOption,
+    MatInput
+  ]
 })
-export class VariableFormComponent implements OnInit {
+export class VariableFormComponent {
   @Input()
   variable: MFVar;
 
   @Input()
   form: UntypedFormGroup;
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   get isValid() {
     return this.form.controls[this.variable.name].valid;

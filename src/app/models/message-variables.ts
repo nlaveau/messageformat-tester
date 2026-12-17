@@ -1,3 +1,1 @@
-export interface MessageVariables {
-  [key: string]: string | number;
-}
+export type MessageVariables = Record<string, string | number>;

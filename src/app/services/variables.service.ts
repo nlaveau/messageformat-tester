@@ -26,8 +26,6 @@ export interface VariableComparisonResult {
   providedIn: 'root'
 })
 export class VariablesService {
-  constructor() {}
-
   private extractVariableFromToken(token: Token | Token[]): MFVar[] {
     if (Array.isArray(token)) {
       return token.flatMap(t => this.extractVariableFromToken(t));
@@ -38,7 +36,7 @@ export class VariablesService {
       case 'argument':
         return [{ type: 'string', name: token.arg }];
       case 'plural':
-      case 'selectordinal':
+      case 'selectordinal': {
         const isUsed: boolean = token.cases.some(aCase =>
           this.findVariableUse(aCase.tokens, token.arg, true)
         );
@@ -47,7 +45,8 @@ export class VariablesService {
           this.extractVariableFromToken(aCase.tokens)
         );
         return a.concat(b);
-      case 'select':
+      }
+      case 'select': {
         const c: MFVar[] = [
           {
             type: 'select',
@@ -59,6 +58,7 @@ export class VariablesService {
           this.extractVariableFromToken(aCase.tokens)
         );
         return c.concat(d);
+      }
       case 'octothorpe':
         return [];
       case 'function':
@@ -123,7 +123,7 @@ export class VariablesService {
       const parsedArray: Token[] = parse(message);
       const allVariables = this.extractVariableFromToken(parsedArray);
       return this.simplifyVariables(allVariables);
-    } catch (e) {
+    } catch {
       return [];
     }
   }
@@ -195,7 +195,7 @@ export class VariablesService {
             name: aVar.name
           });
           break;
-        case 'selectselect':
+        case 'selectselect': {
           const notInDstValues = aVar.values.filter(
             aValue => !bVar.values.some(bValue => aValue === bValue)
           );
@@ -219,49 +219,47 @@ export class VariablesService {
             });
           }
           break;
+        }
         case 'datetimenumber':
         case 'datetimeduration':
         case 'datetimestring':
           result.errors.push({
             message:
-              'is a date variable in the source message, but is not used like that in the destination message'
+              'is a date or time variable in the source message, but is not used like that in the destination message',
+            name: aVar.name
           });
           break;
         case 'durationdatetime':
         case 'durationnumber':
-        case 'datestring':
+        case 'durationstring':
           result.errors.push({
             message:
-              'is a duration variable in the source message, but is not used like that in the destination message'
-          });
-          break;
-        case 'datetimenumber':
-        case 'datetimeduration':
-        case 'datetimestring':
-          result.errors.push({
-            message:
-              'is a time variable in the source message, but is not used like that in the destination message'
+              'is a duration variable in the source message, but is not used like that in the destination message',
+            name: aVar.name
           });
           break;
         case 'numberdatetime':
         case 'numberduration':
           result.errors.push({
             message:
-              'is a number variable in the source message, but is not used in a incompatible way in the destination message'
+              'is a number variable in the source message, but is used in an incompatible way in the destination message',
+            name: aVar.name
           });
           break;
         case 'selectdatetime':
         case 'selectduration':
           result.errors.push({
             message:
-              'is a select variable in the source message, but is not used in a incompatible way in the destination message'
+              'is a select variable in the source message, but is used in an incompatible way in the destination message',
+            name: aVar.name
           });
           break;
         case 'stringdatetime':
         case 'stringduration':
           result.errors.push({
             message:
-              'is a string variable in the source message, but is not used in a incompatible way in the destination message'
+              'is a string variable in the source message, but is used in an incompatible way in the destination message',
+            name: aVar.name
           });
           break;
         case 'numbernumber':
@@ -269,12 +267,14 @@ export class VariablesService {
             if (aVar.isUsed) {
               result.warnings.push({
                 message:
-                  'is used inside the cases in the source message (either as itself or with a #), but is not used in the destination message'
+                  'is used inside the cases in the source message (either as itself or with a #), but is not used in the destination message',
+                name: aVar.name
               });
             } else {
               result.warnings.push({
                 message:
-                  'is used inside the cases in the destination message (either as itself or with a #), but is not used in the source message'
+                  'is used inside the cases in the destination message (either as itself or with a #), but is not used in the source message',
+                name: aVar.name
               });
             }
           }

@@ -1,17 +1,24 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { MessageInfo } from '../models/message-info';
+import { MessageVariables } from '../models/message-variables';
+import { MessageFormComponent } from '../message-form/message-form.component';
+import { ParsingResultComponent } from '../parsing-result/parsing-result.component';
+import { VariablesFormComponent } from '../variables-form/variables-form.component';
+import { TranslationResultComponent } from '../translation-result/translation-result.component';
 
 @Component({
   selector: 'app-check-message',
   templateUrl: './check-message.component.html',
   styleUrls: ['./check-message.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [
+    MessageFormComponent,
+    ParsingResultComponent,
+    VariablesFormComponent,
+    TranslationResultComponent
+  ]
 })
-export class CheckMessageComponent implements OnInit {
-  constructor() {}
-
-  public vars = { no: 1 };
+export class CheckMessageComponent {
+  public vars: MessageVariables = { no: 1 };
 
   public message: MessageInfo = {
     language: 'en',
@@ -21,13 +28,11 @@ export class CheckMessageComponent implements OnInit {
     sourceLanguage: 'en'
   };
 
-  public updateVars(variables: any) {
+  public updateVars(variables: MessageVariables) {
     this.vars = variables;
   }
 
-  onMessageChange(messageFormResult) {
+  onMessageChange(messageFormResult: MessageInfo) {
     this.message = messageFormResult;
   }
-
-  ngOnInit(): void {}
 }
